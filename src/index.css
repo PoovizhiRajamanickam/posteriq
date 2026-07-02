@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 40 20% 92%;
+
+    --card: 220 14% 12%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 220 14% 12%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 38 90% 55%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 12% 18%;
+    --secondary-foreground: 40 20% 85%;
+
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 38 90% 55%;
+    --accent-foreground: 220 15% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 20%;
+    --input: 220 12% 20%;
+    --ring: 38 90% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 14% 10%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 38 90% 55%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 12% 18%;
+    --sidebar-accent-foreground: 40 20% 85%;
+    --sidebar-border: 220 12% 20%;
+    --sidebar-ring: 38 90% 55%;
+
+    /* Custom tokens */
+    --surface: 220 14% 14%;
+    --surface-foreground: 40 20% 88%;
+    --score-high: 142 70% 45%;
+    --score-mid: 38 90% 55%;
+    --score-low: 0 72% 51%;
+    --gradient-gold: linear-gradient(135deg, hsl(38, 90%, 55%), hsl(30, 95%, 45%));
+    --gradient-surface: linear-gradient(180deg, hsl(220, 14%, 14%), hsl(220, 14%, 10%));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(38, 90%, 55%), hsl(30, 95%, 45%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-surface {
+    background-color: hsl(var(--surface));
+  }
+
+  .text-surface-foreground {
+    color: hsl(var(--surface-foreground));
+  }
+
+  .border-surface {
+    border-color: hsl(var(--surface));
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 40px -10px hsl(38, 90%, 55%, 0.3);
+  }
+
+  .score-ring {
+    background: conic-gradient(
+      hsl(var(--primary)) calc(var(--score-percent) * 1%),
+      hsl(var(--border)) calc(var(--score-percent) * 1%)
+    );
+  }
+}
